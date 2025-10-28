@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tahmid Hasan | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+  <!-- 2‑D glowing dots + 3‑D background -->
+  <canvas id="particles"></canvas>
+  <canvas id="hero3D"></canvas>
+  <div class="dots-bg"></div>
+  <div id="progress"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#services">Services</a>
+    <a href="#experience">Experience</a>
+    <a href="#showcase">Recognition</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+    <button id="theme-toggle" aria-label="Toggle theme">☀️</button>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <div class="profile-image animate-fade">
+      <img src="tahmid.jpg" alt="Tahmid Hasan" />
+    </div>
+    <h1 class="animate-slide">Tahmid Hasan</h1>
+    <p id="tagline" class="animate-fade"></p>
+  </header>
+
+<!-- About -->
+<section id="about" data-parallax="true" class="section animate-fade">
+  <h2>About Me</h2>
+
+  <div class="about-container">
+    <div class="about-photo">
+      <img src="tahmid.jpg" alt="Tahmid Hasan portrait" />
+    </div>
+
+    <div class="about-text">
+      <h3>Who I Am</h3>
+      <p>
+        I’m <strong>Tahmid Hasan</strong>, a multidisciplinary developer passionate about blending clean code with modern design.
+        From crafting responsive web experiences to building Android apps, I enjoy turning ideas into digital reality.
+      </p>
+      <p>
+        I believe that technology is most powerful when it feels effortless.
+        My work focuses on performance, smooth interaction, and thoughtful aesthetics.
+        Outside development, you’ll find me exploring new hardware, fine‑tuning PCs, and keeping up with emerging tech.
+      </p>
+
+      <div class="stats">
+        <div><span class="stat-number">3+</span><span class="stat-label">Years Experience</span></div>
+        <div><span class="stat-number">15+</span><span class="stat-label">Projects Completed</span></div>
+        <div><span class="stat-number">5</span><span class="stat-label">Core Languages</span></div>
+      </div>
+
+      <a href="TahmidHasan_CV.pdf" class="cv-btn" target="_blank"><span>📄</span> Download CV</a>
+    </div>
+  </div>
+
+  <h3 class="skill-heading">Core Skills</h3>
+  <div class="skills">
+    <div class="skill"><span>HTML</span><div class="bar" data-level="95"></div></div>
+    <div class="skill"><span>CSS</span><div class="bar" data-level="90"></div></div>
+    <div class="skill"><span>Python</span><div class="bar" data-level="80"></div></div>
+    <div class="skill"><span>PHP</span><div class="bar" data-level="75"></div></div>
+    <div class="skill"><span>MySQL</span><div class="bar" data-level="70"></div></div>
+    <div class="skill"><span>Kotlin</span><div class="bar" data-level="60"></div></div>
+  </div>
+
+  <canvas id="skillRadar" width="300" height="300"></canvas>
+</section>
+
+  <!-- Projects -->
+  <section id="projects" class="section animate-fade">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card"
+           data-title="TechNova Landing Page"
+           data-img="project1.jpg"
+           data-desc="Responsive marketing landing page built with HTML, CSS Grid, and scroll animations for a tech startup.">
+        <h3>TechNova Landing Page</h3><p>Modern responsive landing page.</p>
+      </div>
+      <div class="project-card"
+           data-title="SmartTask To‑Do App"
+           data-img="project2.jpg"
+           data-desc="Full‑stack To‑Do list app using PHP, MySQL, and JS with animated task controls.">
+        <h3>SmartTask To‑Do App</h3><p>Dynamic task manager.</p>
+      </div>
+      <div class="project-card"
+           data-title="Kotlin Weather App"
+           data-img="project3.jpg"
+           data-desc="Android app built in Kotlin using OpenWeather API with animated gradients.">
+        <h3>Kotlin Weather App</h3><p>Mobile app showing live data.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3 id="modal-title"></h3>
+      <img id="modal-img" src="" alt="">
+      <p id="modal-desc"></p>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services" class="section animate-fade">
+    <h2>What I Do</h2>
+    <div class="service-grid">
+      <div class="service-card"><h3>Web Development</h3><p>Building clean, responsive websites using HTML, CSS, JS and PHP.</p></div>
+      <div class="service-card"><h3>App Development</h3><p>Creating Android apps in Kotlin delivering native performance.</p></div>
+      <div class="service-card"><h3>Database Design</h3><p>Designing structured MySQL databases for scalable apps.</p></div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="section animate-fade">
+    <h2>Experience & Education</h2>
+    <div class="timeline">
+      <div class="timeline-item"><div class="timeline-content"><h3>2023 – Present</h3><p>Freelance Web Developer • Building custom sites worldwide.</p></div></div>
+      <div class="timeline-item"><div class="timeline-content"><h3>2022 – 2023</h3><p>Intern @ TechNova Solutions • Front‑end development & UI prototyping.</p></div></div>
+      <div class="timeline-item"><div class="timeline-content"><h3>2020 – 2022</h3><p>Diploma in Information Technology • Core coding and problem‑solving foundation.</p></div></div>
+    </div>
+  </section>
+
+  <!-- Recognition -->
+  <section id="showcase" class="section animate-fade">
+    <h2>Recognition</h2>
+    <div class="showcase-grid">
+      <div class="showcase-card"><img src="project1.jpg" alt="Certificate"/><p>Web Design Certificate • 2022</p></div>
+      <div class="showcase-card"><img src="project2.jpg" alt="Award"/><p>"Best Junior Developer" – Hackathon 2023</p></div>
+      <div class="showcase-card"><img src="project3.jpg" alt="Review"/><p>“Tahmid’s code transformed our website.”</p></div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="section animate-fade">
+    <h2>Photo Gallery</h2>
+    <div class="gallery-grid">
+      <img src="tahmid.jpg" alt="Tahmid Hasan">
+      <img src="project1.jpg" alt="Team project">
+      <img src="project2.jpg" alt="Coding session">
+      <img src="project3.jpg" alt="Mobile demo">
+      <img src="project1.jpg" alt="Award day">
+      <img src="project2.jpg" alt="Workspace">
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="section animate-fade">
+    <h2>Testimonials</h2>
+    <div class="testimonial"><p id="quote">“Tahmid’s designs are top‑notch.”</p></div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" data-parallax="true" class="section animate-fade">
+    <h2>Contact</h2>
+    <p>Let’s connect and create something remarkable together!</p>
+    <div class="contact-info">
+      <p><strong>Email:</strong> <a href="mailto:tahmid27032006@gmail.com">tahmid27032006@gmail.com</a></p>
+      <p><strong>Phone:</strong> <a href="tel:01321197646">01321197646</a></p>
+    </div>
+    <form action="https://formspree.io/f/example" method="POST" class="contact-form">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="_replyto" placeholder="Your Email" required />
+      <textarea name="message" placeholder="Your Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <!-- Back to top + Footer -->
+  <button id="toTop">↑</button>
+  <footer>
+    <p>© <span id="year"></span> Tahmid Hasan • Crafted with 🌙 simplicity</p>
+  </footer>
+
+  <!-- Main script -->
+  <script src="script.js"></script>
+</body>
+</html>
